@@ -20,6 +20,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import useIsMobile from "@/hooks/use-is-mobile"
 
 const components: { title: string; href: string; description: string }[] = [
   {
@@ -60,11 +61,11 @@ const components: { title: string; href: string; description: string }[] = [
 ]
 
 export function NavigationMenuDemo() {
-
+  const {isMobile} = useIsMobile();
 
   return (
     <TooltipProvider>
-      <NavigationMenu>
+      <NavigationMenu viewport={isMobile}>
       <NavigationMenuList className="flex-wrap">
         <NavigationMenuItem>
           <NavigationMenuTrigger>Home</NavigationMenuTrigger>
